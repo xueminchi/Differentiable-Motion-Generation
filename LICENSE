@@ -19,15 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-Party Notices:
-
-Portions of the 7-DoF Franka Panda forward kinematics (`franka_kinematics.py`),
-Bernstein Polynomial Signed Distance Field (`franka_bpsdf.py`), pretrained
-model (`assets/models/rdf_franka_bp8.pt`), and MLP architecture (`mlp.py`) are
-adapted from the RDF and CDF projects developed by Idiap Research Institute
-(https://github.com/yimingli1998/RDF and https://github.com/idiap/cdf),
-distributed under the MIT License:
-  Copyright (c) 2023 Idiap Research Institute <contact@idiap.ch>
