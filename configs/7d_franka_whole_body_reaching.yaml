@@ -1,0 +1,47 @@
+# 7-DoF Franka Emika Panda dynamic whole-body reaching + collision avoidance (TVCBF-TVCLF-QP)
+controller:
+  Tmax: 5.0
+  step_time: 0.1
+  task_mode: whole_body
+  weight_input: [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01]
+  smooth_input: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  smooth_scale: 0.01
+  weight_slack: 10.0
+  clf_lambda: 1.0
+  cbf_gamma: 1.0
+  scale: 0.3
+  use_joint_limits: true
+  sdf_fallback_threshold: 1.5
+
+robot:
+  u_max: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  u_min: [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]
+  initial_state: [0.0894, 0.3445, -0.3210, -1.6949, 0.1747, 2.0466, -0.1972]
+  target_state: [0.5671, 0.2675, -0.7263, -1.9180, 0.1752, 2.2068, 0.4364]
+  destination_margin: 0.01
+  margin: 0.3
+
+obs_list:
+  obs_states:
+    - [0.30, 0.70, 0.70]
+    - [0.978, -0.518, 0.411]
+    - [0.40, 0.60, 0.50]
+  obs_radii: [0.05, 0.05, 0.05]
+  obs_vel:
+    - [0.0, -0.2, 0.0]
+    - [-0.2, 0.2, 0.0]
+    - [0.0, -0.2, 0.0]
+  modes: ['dynamic', 'dynamic', 'dynamic']
+  goal:
+    - [10.6, -1.2, 0.7]
+    - [0.478, -0.018, 0.411]
+    - [10.4, -1.0, 0.5]
+  cycling: [true, true, true]
+
+obj_list:
+  obj_states:
+    - [0.30, 0.70, 0.60]
+  obj_radii: [0.05]
+  obj_vel:
+    - [0.0, -0.1, 0.0]
+  modes: ['dynamic']

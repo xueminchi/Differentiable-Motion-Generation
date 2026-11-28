@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.venv/
+venv/
+
+# Outputs and temporary artifacts
+outputs/
+*.log
+.DS_Store
+.idea/
+.vscode/

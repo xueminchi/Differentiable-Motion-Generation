@@ -1,0 +1,31 @@
+# Paper Table II — 7D Franka Benchmark C2 (1 fast dynamic obstacle, hold-still & return, 100 trials)
+controller:
+  Tmax: 20.0
+  step_time: 0.1
+  task_mode: hold_still
+  weight_input: [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01]
+  smooth_input: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  smooth_scale: 0.01
+  weight_slack: 10.0
+  clf_lambda: 1.0
+  cbf_gamma: 3.0
+  scale: 0.1
+  use_joint_limits: false
+  sdf_fallback_threshold: 2.0
+  sh_safety_buffer: 0.9
+
+robot:
+  u_max: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  u_min: [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]
+  initial_state: [0.0894, 0.3445, -0.3210, -1.6949, 0.1747, 2.0466, -0.1972]
+  target_state: [0.0894, 0.3445, -0.3210, -1.6949, 0.1747, 2.0466, -0.1972]
+  destination_margin: 0.01
+  margin: 0.2
+
+obs_list:
+  obs_states:
+    - [0.5, 0.8, 0.6]
+  obs_radii: [0.05]
+  obs_vel:
+    - [0.0, -0.9, 0.0]
+  modes: ['dynamic']

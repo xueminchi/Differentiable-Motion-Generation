@@ -1,0 +1,33 @@
+# Paper Table II — 7D Franka Benchmark C1 (2 dynamic obstacles, point-to-point reach, 100 trials)
+controller:
+  Tmax: 20.0
+  step_time: 0.1
+  task_mode: point_to_point
+  weight_input: [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01]
+  smooth_input: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  smooth_scale: 0.01
+  weight_slack: 10.0
+  clf_lambda: 1.0
+  cbf_gamma: 1.0
+  scale: 0.3
+  use_joint_limits: false
+  sdf_fallback_threshold: 2.0
+  sh_safety_buffer: 0.9
+
+robot:
+  u_max: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  u_min: [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]
+  initial_state: [-1.0894, 0.3445, -0.3210, -1.6949, 0.1747, 2.0466, -0.1972]
+  target_state: [1.0894, 0.3445, -0.3210, -1.6949, 0.1747, 2.0466, -0.1972]
+  destination_margin: 0.01
+  margin: 0.2
+
+obs_list:
+  obs_states:
+    - [0.6, 0.9, 0.5]
+    - [0.4, 0.9, 0.7]
+  obs_radii: [0.05, 0.05]
+  obs_vel:
+    - [0.0, -0.5, 0.0]
+    - [0.0, -0.5, 0.0]
+  modes: ['dynamic', 'dynamic']

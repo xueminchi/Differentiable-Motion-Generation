@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "differentiable-motion-generation"
+version = "1.0.0"
+description = "Safe Dynamic Motion Generation in Configuration Space Using Differentiable Distance Fields (ICRA 2025 / arXiv:2412.16456)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Xuemin Chi" },
+    { name = "Yiming Li" },
+    { name = "Jihao Huang" },
+    { name = "Bolun Dai" },
+    { name = "Zhitao Liu" },
+    { name = "Sylvain Calinon" },
+]
+dependencies = [
+    "numpy>=1.23",
+    "scipy>=1.10",
+    "torch>=2.0",
+    "casadi>=3.6",
+    "pyyaml>=6.0",
+    "matplotlib>=3.7",
+    "pandas>=2.0",
+    "pillow>=9.5",
+]
+
+[project.optional-dependencies]
+sim7d = [
+    "pybullet>=3.2",
+]
+train = [
+    "pytorch-minimize>=0.0.2",
+]
+dev = [
+    "pytest>=7.4",
+]
+all = [
+    "pybullet>=3.2",
+    "pytorch-minimize>=0.0.2",
+    "pytest>=7.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

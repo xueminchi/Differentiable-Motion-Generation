@@ -1,0 +1,32 @@
+# Paper Section V-B & Fig. 2: 2D planar arm dynamic collision avoidance
+controller:
+  Tmax: 20.0
+  step_time: 0.1
+  weight_input: [0.01, 0.01]
+  smooth_input: [1.0, 1.0]
+  smooth_scale: 0.0
+  weight_slack: 10.0
+  clf_lambda: 1.0
+  cbf_gamma: 1.0
+  scale: 1.0
+  use_joint_limits: false
+  sdf_fallback_threshold: 0.1
+
+robot:
+  u_max: [2.0, 2.0]
+  u_min: [-2.0, -2.0]
+  q_max: [3.14159265, 3.14159265]
+  q_min: [-3.14159265, -3.14159265]
+  initial_state: [2.5, 0.5]
+  target_state: [-2.7, 0.5]
+  destination_margin: 0.1
+  margin: 0.05
+  l: [2.0, 2.0]
+
+obs_list:
+  obs_states:
+    - [2.4, 2.4]
+  obs_radii: [0.3]
+  obs_vel:
+    - [-1.5, 0.0]
+  modes: ['dynamic']
